@@ -29,11 +29,16 @@ CUSTOM_CSS = """
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap');
 
-    /* Clean blush-tinted page background & elegant fonts */
+    /* Soft pink display background & elegant fonts */
     html, body, [class*="css"], .stApp {
         font-family: 'Poppins', sans-serif !important;
-        background-color: #FCF7FA;
+        background: linear-gradient(160deg, #FDE2EC 0%, #FAD2E1 55%, #F8C8DC 100%) !important;
+        background-attachment: fixed !important;
         color: #2D1F33;
+    }
+    [data-testid="stAppViewContainer"],
+    [data-testid="stHeader"] {
+        background: transparent !important;
     }
     .main .block-container {
         padding-top: 1.4rem;
@@ -146,10 +151,10 @@ CUSTOM_CSS = """
         margin: 1.45rem 0 0.9rem 0;
     }
 
-    /* Sidebar polish — soft rose-lavender background with crisp dark plum text */
+    /* Sidebar polish — rich pastel pink background with crisp dark plum text */
     section[data-testid="stSidebar"] {
-        background: linear-gradient(180deg, #F8EFF5 0%, #F2E6F0 100%) !important;
-        border-right: 1px solid #E5D1DF;
+        background: linear-gradient(180deg, #FCE4EC 0%, #F4C2D7 100%) !important;
+        border-right: 1px solid #E6A8C3;
     }
     section[data-testid="stSidebar"] h1,
     section[data-testid="stSidebar"] h2,
