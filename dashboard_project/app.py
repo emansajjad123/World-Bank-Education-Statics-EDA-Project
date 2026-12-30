@@ -28,10 +28,23 @@ st.set_page_config(
 CUSTOM_CSS = """
 <style>
     /* Clean page background and typography */
+    .stApp {
+        background-color: #F8FAFC;
+        color: #1F2933;
+    }
     .main .block-container {
         padding-top: 1.4rem;
         padding-bottom: 2.5rem;
         max-width: 1400px;
+    }
+
+    /* Ensure tabs and captions are always crisp and readable */
+    button[data-baseweb="tab"] p {
+        color: #334E68 !important;
+        font-weight: 600 !important;
+    }
+    button[data-baseweb="tab"][aria-selected="true"] p {
+        color: #0F4C5C !important;
     }
 
     /* Header banner */
@@ -79,28 +92,32 @@ CUSTOM_CSS = """
         border-radius: 10px;
         padding: 0.95rem 1.05rem;
         box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-        height: 100%;
+        min-height: 112px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
     }
     .kpi-card.teal { border-top-color: #2A9D8F; }
     .kpi-card.gold { border-top-color: #E9C46A; }
     .kpi-card.coral { border-top-color: #E76F51; }
     .kpi-label {
-        font-size: 0.78rem;
+        font-size: 0.74rem;
         text-transform: uppercase;
         letter-spacing: 0.04em;
-        color: #52606D;
-        font-weight: 600;
-        margin-bottom: 0.25rem;
+        color: #334E68;
+        font-weight: 700;
+        margin-bottom: 0.2rem;
+        white-space: nowrap;
     }
     .kpi-value {
         font-size: 1.55rem;
         font-weight: 700;
-        color: #1F2933;
+        color: #102A43;
         line-height: 1.2;
     }
     .kpi-sub {
         font-size: 0.76rem;
-        color: #64748B;
+        color: #52606D;
         margin-top: 0.22rem;
         white-space: nowrap;
         overflow: hidden;
@@ -117,22 +134,64 @@ CUSTOM_CSS = """
         margin: 1.35rem 0 0.85rem 0;
     }
 
-    /* Sidebar polish */
+    /* Sidebar polish — explicit high-contrast text on light background */
     section[data-testid="stSidebar"] {
-        background-color: #F4F8F9;
-        border-right: 1px solid #D9E2EC;
+        background-color: #EEF5F6 !important;
+        border-right: 1px solid #CBD5E1;
     }
-    section[data-testid="stSidebar"] h2, section[data-testid="stSidebar"] h3 {
-        color: #0F4C5C;
+    section[data-testid="stSidebar"] h1,
+    section[data-testid="stSidebar"] h2,
+    section[data-testid="stSidebar"] h3 {
+        color: #0F4C5C !important;
+    }
+    section[data-testid="stSidebar"] label,
+    section[data-testid="stSidebar"] label p,
+    section[data-testid="stSidebar"] .stMarkdown p,
+    section[data-testid="stSidebar"] .stCheckbox span,
+    section[data-testid="stSidebar"] div[data-testid="stCaptionContainer"] p,
+    section[data-testid="stSidebar"] small {
+        color: #1F2933 !important;
+    }
+    section[data-testid="stSidebar"] div[data-testid="stCaptionContainer"] p {
+        color: #486581 !important;
+    }
+    section[data-testid="stSidebar"] button[kind="primary"] {
+        background-color: #0F4C5C !important;
+        border-color: #0F4C5C !important;
+        color: #FFFFFF !important;
+    }
+    section[data-testid="stSidebar"] button[kind="primary"]:hover {
+        background-color: #1B7F8E !important;
+        border-color: #1B7F8E !important;
+    }
+
+    /* Keep inputs crisp on light sidebar even if viewer prefers dark mode */
+    section[data-testid="stSidebar"] input,
+    section[data-testid="stSidebar"] div[data-baseweb="select"] > div {
+        background-color: #FFFFFF !important;
+        color: #1F2933 !important;
+        border-color: #CBD5E1 !important;
+    }
+    section[data-testid="stSidebar"] input::placeholder {
+        color: #7B8794 !important;
+    }
+    section[data-testid="stSidebar"] div[data-baseweb="select"] span,
+    section[data-testid="stSidebar"] div[data-baseweb="select"] svg {
+        color: #1F2933 !important;
+        fill: #1F2933 !important;
+    }
+    section[data-testid="stSidebar"] a {
+        color: #0F4C5C !important;
+        font-weight: 600;
     }
 
     /* Insight callout */
     .insight-box {
-        background: #F0F9F8;
+        background: #EBF7F5;
         border-left: 4px solid #2A9D8F;
         padding: 0.8rem 1rem;
         border-radius: 6px;
-        color: #1F2933;
+        color: #102A43;
         font-size: 0.9rem;
         margin-bottom: 0.9rem;
     }
