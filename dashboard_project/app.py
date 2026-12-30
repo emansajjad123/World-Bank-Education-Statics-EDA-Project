@@ -27,10 +27,13 @@ st.set_page_config(
 
 CUSTOM_CSS = """
 <style>
-    /* Clean page background and typography */
-    .stApp {
-        background-color: #F8FAFC;
-        color: #1F2933;
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap');
+
+    /* Clean blush-tinted page background & elegant fonts */
+    html, body, [class*="css"], .stApp {
+        font-family: 'Poppins', sans-serif !important;
+        background-color: #FCF7FA;
+        color: #2D1F33;
     }
     .main .block-container {
         padding-top: 1.4rem;
@@ -40,85 +43,93 @@ CUSTOM_CSS = """
 
     /* Ensure tabs and captions are always crisp and readable */
     button[data-baseweb="tab"] p {
-        color: #334E68 !important;
+        font-family: 'Poppins', sans-serif !important;
+        color: #66526E !important;
         font-weight: 600 !important;
     }
     button[data-baseweb="tab"][aria-selected="true"] p {
-        color: #0F4C5C !important;
+        color: #5B2C6F !important;
     }
 
-    /* Header banner */
+    /* Header banner — Deep Plum to Berry Rose to Dusty Rose */
     .hero-banner {
-        background: linear-gradient(125deg, #0F4C5C 0%, #1B7F8E 60%, #2A9D8F 100%);
+        background: linear-gradient(125deg, #5B2C6F 0%, #9B3D6A 55%, #C86D8E 100%);
         color: #FFFFFF;
-        padding: 1.6rem 2rem;
-        border-radius: 14px;
-        margin-bottom: 1.25rem;
-        box-shadow: 0 4px 16px rgba(15, 76, 92, 0.16);
+        padding: 1.8rem 2.2rem;
+        border-radius: 18px;
+        margin-bottom: 1.35rem;
+        box-shadow: 0 8px 24px rgba(91, 44, 111, 0.22);
     }
     .hero-banner h1 {
+        font-family: 'Playfair Display', Georgia, serif !important;
         color: #FFFFFF !important;
-        margin: 0 0 0.35rem 0 !important;
-        font-size: 1.95rem !important;
+        margin: 0 0 0.45rem 0 !important;
+        font-size: 2.15rem !important;
         font-weight: 700 !important;
-        letter-spacing: -0.01em;
+        letter-spacing: 0.01em;
     }
     .hero-banner p {
-        color: #E6F4F1 !important;
+        font-family: 'Poppins', sans-serif !important;
+        color: #FDF2F8 !important;
         margin: 0;
-        font-size: 0.98rem;
-        line-height: 1.45;
+        font-size: 0.96rem;
+        line-height: 1.5;
     }
     .hero-meta {
-        margin-top: 0.75rem;
+        margin-top: 0.85rem;
         display: flex;
         flex-wrap: wrap;
-        gap: 0.55rem;
+        gap: 0.6rem;
     }
     .hero-pill {
-        background: rgba(255, 255, 255, 0.18);
+        background: rgba(255, 255, 255, 0.22);
+        border: 1px solid rgba(255, 255, 255, 0.3);
         color: #FFFFFF;
-        padding: 0.2rem 0.65rem;
+        padding: 0.24rem 0.78rem;
         border-radius: 999px;
         font-size: 0.78rem;
         font-weight: 500;
+        font-family: 'Poppins', sans-serif !important;
     }
 
-    /* KPI cards */
+    /* KPI cards — soft rose-plum top accents */
     .kpi-card {
         background: #FFFFFF;
-        border: 1px solid #E2E8F0;
-        border-top: 4px solid #0F4C5C;
-        border-radius: 10px;
-        padding: 0.95rem 1.05rem;
-        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-        min-height: 112px;
+        border: 1px solid #EFE1EB;
+        border-top: 4px solid #5B2C6F;
+        border-radius: 14px;
+        padding: 1rem 1.1rem;
+        box-shadow: 0 4px 12px rgba(91, 44, 111, 0.07);
+        min-height: 116px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
     }
-    .kpi-card.teal { border-top-color: #2A9D8F; }
-    .kpi-card.gold { border-top-color: #E9C46A; }
-    .kpi-card.coral { border-top-color: #E76F51; }
+    .kpi-card.teal { border-top-color: #9B3D6A; }
+    .kpi-card.gold { border-top-color: #E29578; }
+    .kpi-card.coral { border-top-color: #C86D8E; }
     .kpi-label {
-        font-size: 0.74rem;
+        font-family: 'Poppins', sans-serif !important;
+        font-size: 0.72rem;
         text-transform: uppercase;
-        letter-spacing: 0.04em;
-        color: #334E68;
-        font-weight: 700;
+        letter-spacing: 0.06em;
+        color: #7D5A78;
+        font-weight: 600;
         margin-bottom: 0.2rem;
         white-space: nowrap;
     }
     .kpi-value {
-        font-size: 1.55rem;
+        font-family: 'Playfair Display', Georgia, serif !important;
+        font-size: 1.7rem;
         font-weight: 700;
-        color: #102A43;
-        line-height: 1.2;
+        color: #3D1E4D;
+        line-height: 1.15;
     }
     .kpi-sub {
-        font-size: 0.76rem;
-        color: #52606D;
-        margin-top: 0.22rem;
+        font-family: 'Poppins', sans-serif !important;
+        font-size: 0.75rem;
+        color: #66526E;
+        margin-top: 0.24rem;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -126,23 +137,25 @@ CUSTOM_CSS = """
 
     /* Section headers */
     .section-title {
-        font-size: 1.18rem;
+        font-family: 'Playfair Display', Georgia, serif !important;
+        font-size: 1.32rem;
         font-weight: 700;
-        color: #0F4C5C;
-        border-bottom: 2px solid #2A9D8F;
-        padding-bottom: 0.3rem;
-        margin: 1.35rem 0 0.85rem 0;
+        color: #5B2C6F;
+        border-bottom: 2px solid #D894AD;
+        padding-bottom: 0.32rem;
+        margin: 1.45rem 0 0.9rem 0;
     }
 
-    /* Sidebar polish — explicit high-contrast text on light background */
+    /* Sidebar polish — soft rose-lavender background with crisp dark plum text */
     section[data-testid="stSidebar"] {
-        background-color: #EEF5F6 !important;
-        border-right: 1px solid #CBD5E1;
+        background: linear-gradient(180deg, #F8EFF5 0%, #F2E6F0 100%) !important;
+        border-right: 1px solid #E5D1DF;
     }
     section[data-testid="stSidebar"] h1,
     section[data-testid="stSidebar"] h2,
     section[data-testid="stSidebar"] h3 {
-        color: #0F4C5C !important;
+        font-family: 'Playfair Display', Georgia, serif !important;
+        color: #5B2C6F !important;
     }
     section[data-testid="stSidebar"] label,
     section[data-testid="stSidebar"] label p,
@@ -150,50 +163,56 @@ CUSTOM_CSS = """
     section[data-testid="stSidebar"] .stCheckbox span,
     section[data-testid="stSidebar"] div[data-testid="stCaptionContainer"] p,
     section[data-testid="stSidebar"] small {
-        color: #1F2933 !important;
+        font-family: 'Poppins', sans-serif !important;
+        color: #2D1F33 !important;
     }
     section[data-testid="stSidebar"] div[data-testid="stCaptionContainer"] p {
-        color: #486581 !important;
+        color: #66526E !important;
     }
     section[data-testid="stSidebar"] button[kind="primary"] {
-        background-color: #0F4C5C !important;
-        border-color: #0F4C5C !important;
+        background: linear-gradient(90deg, #5B2C6F 0%, #9B3D6A 100%) !important;
+        border: none !important;
+        border-radius: 10px !important;
         color: #FFFFFF !important;
+        font-family: 'Poppins', sans-serif !important;
+        font-weight: 600 !important;
+        box-shadow: 0 3px 10px rgba(155, 61, 106, 0.25) !important;
     }
     section[data-testid="stSidebar"] button[kind="primary"]:hover {
-        background-color: #1B7F8E !important;
-        border-color: #1B7F8E !important;
+        opacity: 0.92;
     }
 
     /* Keep inputs crisp on light sidebar even if viewer prefers dark mode */
     section[data-testid="stSidebar"] input,
     section[data-testid="stSidebar"] div[data-baseweb="select"] > div {
         background-color: #FFFFFF !important;
-        color: #1F2933 !important;
-        border-color: #CBD5E1 !important;
+        color: #2D1F33 !important;
+        border-color: #DFC8D8 !important;
+        border-radius: 8px !important;
     }
     section[data-testid="stSidebar"] input::placeholder {
-        color: #7B8794 !important;
+        color: #9A84A1 !important;
     }
     section[data-testid="stSidebar"] div[data-baseweb="select"] span,
     section[data-testid="stSidebar"] div[data-baseweb="select"] svg {
-        color: #1F2933 !important;
-        fill: #1F2933 !important;
+        color: #2D1F33 !important;
+        fill: #5B2C6F !important;
     }
     section[data-testid="stSidebar"] a {
-        color: #0F4C5C !important;
+        color: #9B3D6A !important;
         font-weight: 600;
     }
 
     /* Insight callout */
     .insight-box {
-        background: #EBF7F5;
-        border-left: 4px solid #2A9D8F;
-        padding: 0.8rem 1rem;
-        border-radius: 6px;
-        color: #102A43;
+        background: linear-gradient(90deg, #FDF2F8 0%, #F6EFFA 100%);
+        border-left: 4px solid #9B3D6A;
+        padding: 0.85rem 1.05rem;
+        border-radius: 8px;
+        color: #2D1F33;
+        font-family: 'Poppins', sans-serif !important;
         font-size: 0.9rem;
-        margin-bottom: 0.9rem;
+        margin-bottom: 1rem;
     }
 </style>
 """

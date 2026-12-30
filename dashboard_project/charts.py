@@ -16,28 +16,28 @@ import pandas as pd
 import seaborn as sns
 
 # ---------------------------------------------------------------------------
-# Consistent Design Theme (Teal, Slate & Warm Accents)
+# Consistent Design Theme (Plum, Berry Rose, Lavender & Rose Gold)
 # ---------------------------------------------------------------------------
 PALETTE = [
-    "#0F4C5C",  # Deep Teal
-    "#1E7A8C",  # Ocean Teal
-    "#2A9D8F",  # Sea Green
-    "#52B788",  # Mint Emerald
-    "#E9C46A",  # Warm Gold
-    "#F4A261",  # Soft Amber
-    "#E76F51",  # Coral
-    "#264653",  # Charcoal Slate
-    "#6C757D",  # Neutral Gray
-    "#8ECAE6",  # Sky Mist
+    "#5B2C6F",  # Deep Plum
+    "#9B3D6A",  # Berry Rose
+    "#C86D8E",  # Dusty Rose
+    "#8E7CC3",  # Soft Lavender
+    "#E29578",  # Rose Gold Peach
+    "#B56576",  # Mauve Rose
+    "#6D597A",  # Muted Grape
+    "#D99B82",  # Warm Apricot
+    "#A682B5",  # Orchid Mist
+    "#E56B6F",  # Coral Blush
 ]
 
-PRIMARY_COLOR = "#0F4C5C"
-SECONDARY_COLOR = "#2A9D8F"
-ACCENT_COLOR = "#E76F51"
-GOLD_COLOR = "#E9C46A"
-TEXT_COLOR = "#1F2933"
-MUTED_TEXT = "#52606D"
-GRID_COLOR = "#E2E8F0"
+PRIMARY_COLOR = "#5B2C6F"
+SECONDARY_COLOR = "#9B3D6A"
+ACCENT_COLOR = "#E56B6F"
+GOLD_COLOR = "#E29578"
+TEXT_COLOR = "#2D1F33"
+MUTED_TEXT = "#66526E"
+GRID_COLOR = "#EFE4EC"
 BG_COLOR = "#FFFFFF"
 
 sns.set_theme(style="whitegrid")
@@ -355,7 +355,7 @@ def make_heatmap(df: pd.DataFrame, numeric_cols: List[str]) -> plt.Figure:
     corr.columns = short_labels
 
     fig, ax = plt.subplots(figsize=(9.2, 6.4), dpi=110)
-    cmap = sns.diverging_palette(15, 195, s=85, l=42, as_cmap=True)
+    cmap = sns.diverging_palette(15, 305, s=75, l=45, as_cmap=True)
     mask = np.triu(np.ones_like(corr, dtype=bool), k=1)
 
     sns.heatmap(
