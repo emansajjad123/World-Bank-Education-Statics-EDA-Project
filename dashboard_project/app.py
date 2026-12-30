@@ -27,12 +27,16 @@ st.set_page_config(
 
 CUSTOM_CSS = """
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@400;500;600;700&display=swap');
 
-    /* Soft pink display background & elegant fonts */
+    /* Luminous layered pink & lavender mesh background */
     html, body, [class*="css"], .stApp {
         font-family: 'Poppins', sans-serif !important;
-        background: linear-gradient(160deg, #FDE2EC 0%, #FAD2E1 55%, #F8C8DC 100%) !important;
+        background:
+            radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.55) 0%, transparent 42%),
+            radial-gradient(circle at 88% 12%, rgba(232, 180, 218, 0.55) 0%, transparent 38%),
+            radial-gradient(circle at 80% 85%, rgba(244, 168, 198, 0.45) 0%, transparent 45%),
+            linear-gradient(155deg, #FFE6F0 0%, #FAD4E4 48%, #F4C2DA 100%) !important;
         background-attachment: fixed !important;
         color: #2D1F33;
     }
@@ -41,91 +45,126 @@ CUSTOM_CSS = """
         background: transparent !important;
     }
     .main .block-container {
-        padding-top: 1.4rem;
-        padding-bottom: 2.5rem;
-        max-width: 1400px;
+        padding-top: 1.5rem;
+        padding-bottom: 2.8rem;
+        max-width: 1420px;
     }
 
-    /* Ensure tabs and captions are always crisp and readable */
+    /* Pill-style tab navigation */
+    div[data-baseweb="tab-list"] {
+        gap: 0.5rem;
+        background: rgba(255, 255, 255, 0.55);
+        backdrop-filter: blur(8px);
+        padding: 0.4rem;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        box-shadow: 0 4px 14px rgba(155, 61, 106, 0.08);
+    }
+    button[data-baseweb="tab"] {
+        border-radius: 10px !important;
+        padding: 0.55rem 1.15rem !important;
+        transition: all 0.22s ease !important;
+        border: none !important;
+    }
     button[data-baseweb="tab"] p {
         font-family: 'Poppins', sans-serif !important;
-        color: #66526E !important;
+        color: #5B3C63 !important;
         font-weight: 600 !important;
+        font-size: 0.9rem !important;
+    }
+    button[data-baseweb="tab"][aria-selected="true"] {
+        background: linear-gradient(100deg, #5B2C6F 0%, #AD1457 100%) !important;
+        box-shadow: 0 4px 12px rgba(173, 20, 87, 0.28) !important;
     }
     button[data-baseweb="tab"][aria-selected="true"] p {
-        color: #5B2C6F !important;
+        color: #FFFFFF !important;
+    }
+    div[data-baseweb="tab-highlight"] {
+        display: none !important;
     }
 
-    /* Header banner — Deep Plum to Berry Rose to Dusty Rose */
+    /* Header banner — Deep Plum to Berry Rose with luminous accent */
     .hero-banner {
-        background: linear-gradient(125deg, #5B2C6F 0%, #9B3D6A 55%, #C86D8E 100%);
+        background:
+            radial-gradient(circle at 85% 20%, rgba(255, 224, 240, 0.28) 0%, transparent 45%),
+            linear-gradient(125deg, #4A1F5E 0%, #9B2C63 52%, #D16BA5 100%);
         color: #FFFFFF;
-        padding: 1.8rem 2.2rem;
-        border-radius: 18px;
-        margin-bottom: 1.35rem;
-        box-shadow: 0 8px 24px rgba(91, 44, 111, 0.22);
+        padding: 2rem 2.4rem;
+        border-radius: 22px;
+        margin-bottom: 1.4rem;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        box-shadow: 0 12px 32px rgba(91, 44, 111, 0.25);
     }
     .hero-banner h1 {
         font-family: 'Playfair Display', Georgia, serif !important;
         color: #FFFFFF !important;
         margin: 0 0 0.45rem 0 !important;
-        font-size: 2.15rem !important;
+        font-size: 2.25rem !important;
         font-weight: 700 !important;
         letter-spacing: 0.01em;
+        text-shadow: 0 2px 8px rgba(45, 18, 56, 0.25);
     }
     .hero-banner p {
         font-family: 'Poppins', sans-serif !important;
-        color: #FDF2F8 !important;
+        color: #FFF0F6 !important;
         margin: 0;
-        font-size: 0.96rem;
-        line-height: 1.5;
+        font-size: 0.98rem;
+        line-height: 1.55;
+        max-width: 900px;
     }
     .hero-meta {
-        margin-top: 0.85rem;
+        margin-top: 1rem;
         display: flex;
         flex-wrap: wrap;
-        gap: 0.6rem;
+        gap: 0.65rem;
     }
     .hero-pill {
         background: rgba(255, 255, 255, 0.22);
-        border: 1px solid rgba(255, 255, 255, 0.3);
+        backdrop-filter: blur(6px);
+        border: 1px solid rgba(255, 255, 255, 0.38);
         color: #FFFFFF;
-        padding: 0.24rem 0.78rem;
+        padding: 0.28rem 0.85rem;
         border-radius: 999px;
         font-size: 0.78rem;
         font-weight: 500;
         font-family: 'Poppins', sans-serif !important;
     }
 
-    /* KPI cards — soft rose-plum top accents */
+    /* Floating glassmorphic KPI cards with hover lift */
     .kpi-card {
-        background: #FFFFFF;
-        border: 1px solid #EFE1EB;
-        border-top: 4px solid #5B2C6F;
-        border-radius: 14px;
-        padding: 1rem 1.1rem;
-        box-shadow: 0 4px 12px rgba(91, 44, 111, 0.07);
-        min-height: 116px;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.95);
+        border-top: 5px solid #5B2C6F;
+        border-radius: 16px;
+        padding: 1.1rem 1.2rem;
+        box-shadow: 0 8px 20px rgba(155, 61, 106, 0.11);
+        min-height: 120px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
+        transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
-    .kpi-card.teal { border-top-color: #9B3D6A; }
+    .kpi-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 28px rgba(155, 61, 106, 0.18);
+    }
+    .kpi-card.teal { border-top-color: #AD1457; }
     .kpi-card.gold { border-top-color: #E29578; }
     .kpi-card.coral { border-top-color: #C86D8E; }
     .kpi-label {
         font-family: 'Poppins', sans-serif !important;
-        font-size: 0.72rem;
+        font-size: 0.71rem;
         text-transform: uppercase;
-        letter-spacing: 0.06em;
-        color: #7D5A78;
-        font-weight: 600;
+        letter-spacing: 0.07em;
+        color: #824B74;
+        font-weight: 700;
         margin-bottom: 0.2rem;
         white-space: nowrap;
     }
     .kpi-value {
         font-family: 'Playfair Display', Georgia, serif !important;
-        font-size: 1.7rem;
+        font-size: 1.8rem;
         font-weight: 700;
         color: #3D1E4D;
         line-height: 1.15;
@@ -134,7 +173,7 @@ CUSTOM_CSS = """
         font-family: 'Poppins', sans-serif !important;
         font-size: 0.75rem;
         color: #66526E;
-        margin-top: 0.24rem;
+        margin-top: 0.28rem;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -143,18 +182,33 @@ CUSTOM_CSS = """
     /* Section headers */
     .section-title {
         font-family: 'Playfair Display', Georgia, serif !important;
-        font-size: 1.32rem;
+        font-size: 1.38rem;
         font-weight: 700;
         color: #5B2C6F;
-        border-bottom: 2px solid #D894AD;
-        padding-bottom: 0.32rem;
-        margin: 1.45rem 0 0.9rem 0;
+        border-bottom: 2px solid rgba(173, 20, 87, 0.35);
+        padding-bottom: 0.35rem;
+        margin: 1.6rem 0 0.95rem 0;
     }
 
-    /* Sidebar polish — rich pastel pink background with crisp dark plum text */
+    /* Framed gallery cards for every Matplotlib / Seaborn chart */
+    div[data-testid="stImage"],
+    div[data-testid="stPyplot"],
+    div[data-testid="stImage"] img {
+        border-radius: 16px !important;
+    }
+    div[data-testid="stPyplot"] {
+        background: rgba(255, 255, 255, 0.96);
+        padding: 0.55rem;
+        border: 1px solid rgba(255, 255, 255, 0.95);
+        box-shadow: 0 8px 22px rgba(155, 61, 106, 0.11);
+        margin-bottom: 0.6rem;
+    }
+
+    /* Sidebar polish — soft rose glass with crisp dark plum text */
     section[data-testid="stSidebar"] {
-        background: linear-gradient(180deg, #FCE4EC 0%, #F4C2D7 100%) !important;
-        border-right: 1px solid #E6A8C3;
+        background: linear-gradient(180deg, #FFE8F1 0%, #F7C7DC 100%) !important;
+        border-right: 1px solid rgba(200, 109, 142, 0.38);
+        box-shadow: 4px 0 18px rgba(155, 61, 106, 0.08);
     }
     section[data-testid="stSidebar"] h1,
     section[data-testid="stSidebar"] h2,
@@ -172,31 +226,34 @@ CUSTOM_CSS = """
         color: #2D1F33 !important;
     }
     section[data-testid="stSidebar"] div[data-testid="stCaptionContainer"] p {
-        color: #66526E !important;
+        color: #5E4368 !important;
     }
     section[data-testid="stSidebar"] button[kind="primary"] {
-        background: linear-gradient(90deg, #5B2C6F 0%, #9B3D6A 100%) !important;
+        background: linear-gradient(100deg, #5B2C6F 0%, #AD1457 100%) !important;
         border: none !important;
-        border-radius: 10px !important;
+        border-radius: 12px !important;
         color: #FFFFFF !important;
         font-family: 'Poppins', sans-serif !important;
         font-weight: 600 !important;
-        box-shadow: 0 3px 10px rgba(155, 61, 106, 0.25) !important;
+        padding: 0.55rem 1rem !important;
+        box-shadow: 0 5px 14px rgba(173, 20, 87, 0.28) !important;
+        transition: transform 0.18s ease, box-shadow 0.18s ease !important;
     }
     section[data-testid="stSidebar"] button[kind="primary"]:hover {
-        opacity: 0.92;
+        transform: translateY(-1px);
+        box-shadow: 0 8px 18px rgba(173, 20, 87, 0.36) !important;
     }
 
-    /* Keep inputs crisp on light sidebar even if viewer prefers dark mode */
+    /* Crisp white inputs on pink sidebar */
     section[data-testid="stSidebar"] input,
     section[data-testid="stSidebar"] div[data-baseweb="select"] > div {
-        background-color: #FFFFFF !important;
+        background-color: rgba(255, 255, 255, 0.94) !important;
         color: #2D1F33 !important;
-        border-color: #DFC8D8 !important;
-        border-radius: 8px !important;
+        border-color: #E2B4CA !important;
+        border-radius: 10px !important;
     }
     section[data-testid="stSidebar"] input::placeholder {
-        color: #9A84A1 !important;
+        color: #9A7CA3 !important;
     }
     section[data-testid="stSidebar"] div[data-baseweb="select"] span,
     section[data-testid="stSidebar"] div[data-baseweb="select"] svg {
@@ -204,20 +261,42 @@ CUSTOM_CSS = """
         fill: #5B2C6F !important;
     }
     section[data-testid="stSidebar"] a {
-        color: #9B3D6A !important;
+        color: #AD1457 !important;
         font-weight: 600;
     }
 
     /* Insight callout */
     .insight-box {
-        background: linear-gradient(90deg, #FDF2F8 0%, #F6EFFA 100%);
-        border-left: 4px solid #9B3D6A;
-        padding: 0.85rem 1.05rem;
-        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.78);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.95);
+        border-left: 5px solid #AD1457;
+        padding: 0.9rem 1.15rem;
+        border-radius: 12px;
         color: #2D1F33;
         font-family: 'Poppins', sans-serif !important;
+        font-size: 0.91rem;
+        box-shadow: 0 4px 12px rgba(155, 61, 106, 0.08);
+        margin-bottom: 1.05rem;
+    }
+
+    /* Elegant footer */
+    .dashboard-footer {
+        text-align: center;
+        margin-top: 2.2rem;
+        padding: 1rem;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.52);
+        border: 1px solid rgba(255, 255, 255, 0.85);
+        color: #5B3C63;
+        font-size: 0.82rem;
+        font-family: 'Poppins', sans-serif !important;
+    }
+    .dashboard-footer em {
+        font-family: 'Playfair Display', Georgia, serif !important;
+        font-style: italic;
+        color: #AD1457;
         font-size: 0.9rem;
-        margin-bottom: 1rem;
     }
 </style>
 """
@@ -683,3 +762,16 @@ with tab_clean:
         file_name="world_bank_education_filtered.csv",
         mime="text/csv",
     )
+
+# ---------------------------------------------------------------------------
+# Elegant Footer
+# ---------------------------------------------------------------------------
+st.markdown(
+    """
+    <div class="dashboard-footer">
+        <em>World Bank Education Statistics</em> · Exploratory Data Analysis Dashboard ·
+        Built with Python, Pandas, Matplotlib, Seaborn &amp; Streamlit
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
